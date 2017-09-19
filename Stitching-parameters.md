@@ -1,7 +1,7 @@
 Here are the available parameters for the stitching step:
 
 #### Required
-* `-i <path to the first channel tile config> -i <path to the first channel tile config> ...`
+* `-i <path to the 1st channel config> -i <path to the 2nd channel config> ...`
 
 #### Optional
 * `-m restitching-incremental` or `-m restitching-full` - sets the strategy for the rematching iterations:
