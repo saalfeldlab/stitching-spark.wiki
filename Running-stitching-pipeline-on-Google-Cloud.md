@@ -26,6 +26,7 @@ This will generate a binary file `target/stitching-spark-0.0.1-SNAPSHOT.jar`. Up
 In the [Dataproc console](https://console.cloud.google.com/dataproc) select **Create cluster**.
 Set the geographical region and configure the master and worker nodes.
 
+![](https://image.ibb.co/k2dZ9m/Screen_Shot_2017_12_18_at_12_14_16_AM.png)
 
 ## Submitting a job
 
@@ -34,6 +35,8 @@ In the [Jobs console](https://console.cloud.google.com/dataproc/jobs) select *Su
 * In the **Main class or jar** field provide full class name of your application (including the package)
 * In the **Jar files** field provide the link to your uploaded .jar file in the form `gs://<bucket-name>/<jar-path>`
 * Specify command line arguments for your application
+
+![](https://image.ibb.co/g2gMpm/Screen_Shot_2017_12_18_at_8_35_07_AM.png)
 
 ## Running stitching pipeline
 
