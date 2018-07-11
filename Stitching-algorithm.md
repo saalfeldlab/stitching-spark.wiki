@@ -7,6 +7,9 @@ These two main steps (phase correlation and global optimization) are performed i
 
 Each iteration yields a solution to the stitching problem: a set of tiles with an estimated affine transformation for each of them along with estimation error statistics.
 The first iteration is intended to find a well-stitched subset of tiles, even though it is possible that many tiles are excluded from this set. Starting from the second iteration, the tiles are rematched where the matching is constrained by the predicted position and estimated uncertainty based on the previous solution.
+Two rematching modes are supported:
+   * **full**: all pairs are rematched
+   * **incremental**: only those pairs are rematched that were not included in the solution on the previous iteration. This optimization allows to save computation time but may give less satisfactory results in certain situations.
 
 In context of pairwise matching, a pair of tiles is considered ordered where the first tile is *fixed* and the second is *moving*. Fixed tile box position is denoted as *F*, and moving tile box position is denoted as *M* (both represent local positions inside corresponding tiles).
 
@@ -72,13 +75,13 @@ In context of pairwise matching, a pair of tiles is considered ordered where the
    * build a KD-tree for stitched tiles from the previous iteration based on their stage coordinates
    * set the neighborhood window size to 3x tile size in all dimensions
 
-1. Estimate expected affine transformations for tiles: **(do this only for excluded tiles?)**
+1. Estimate expected affine transformations for tiles: **(do this only for excluded tiles if incremental mode is ON?)**
    * for each tile select stitched tiles from its neighborhood
    * average linear components of their affine transformations (*L*)
    * estimate translation by applying the expected offset to the stage position (*T*)
    * combine them in an 'inverse' way: *A* = *LT* (because the translational component is estimated in the 'offset' space)
 
-1. Subdivide the tiles and find overlapping pairs (same as on the first iteration)
+1. Subdivide the tiles and find overlapping pairs (same as on the first iteration).
 
 1. For each overlapping pair, estimate search radius:
    * estimate search radius for both tiles boxes in the pair:
