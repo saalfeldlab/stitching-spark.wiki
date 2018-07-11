@@ -6,7 +6,7 @@ The core of the stitching algorithm is pairwise phase-correlation matching (base
 These two main steps (phase correlation and global optimization) are performed iteratively in order to improve the resulting stitching quality and minimize the error while retaining as many tiles as possible.
 
 Each iteration yields a solution to the stitching problem: a set of tiles with an estimated affine transformation for each of them along with estimation error statistics.
-The first iteration is intended to find a well-stitched subset of tiles, even though it is possible that many tiles are excluded from this set. Starting from the second iteration, the tiles are rematched where the matching is constrained by the predicted position and uncertainty based on the previous solution.
+The first iteration is intended to find a well-stitched subset of tiles, even though it is possible that many tiles are excluded from this set. Starting from the second iteration, the tiles are rematched where the matching is constrained by the predicted position and estimated uncertainty based on the previous solution.
 
 In context of pairwise matching, a pair of tiles is considered ordered where the first tile is *fixed* and the second is *moving*. Fixed tile box position is denoted as *F*, and moving tile box position is denoted as *M* (both represent local positions inside corresponding tiles).
 
@@ -66,4 +66,46 @@ In context of pairwise matching, a pair of tiles is considered ordered where the
 
 ***
 
-**TODO:** subsequent iterations with prediction
+**Subsequent iterations:**
+
+1. Create search radius estimator:
+   * build a KD-tree for stitched tiles from the previous iteration based on their stage coordinates
+   * set the neighborhood window size to 3x tile size in all dimensions
+
+1. Estimate expected affine transformations for tiles: **(do this only for excluded tiles?)**
+   * for each tile select stitched tiles from its neighborhood
+   * average linear components of their affine transformations (*L*)
+   * estimate translation by applying the expected offset to the stage position (*T*)
+   * combine them in an 'inverse' way: *A* = *LT* (because the translational component is estimated in the 'offset' space)
+
+1. Subdivide the tiles and find overlapping pairs (same as on the first iteration)
+
+1. For each overlapping pair, estimate search radius:
+   * estimate search radius for both tiles boxes in the pair:
+     * select stitched tiles within the neighborhood window around the current tile
+     * for each selected tile, get a pair *(stage position; transformed position by undoing linear component)*
+     * calculate average offset
+     * calculate covariance matrix
+     * find its eigenvalues/eigenvectors which represents an error ellipse
+   * estimate a combined search radius for the moving tile box (zero-centered):
+     * calculate combined covariance matrix as a sum of the covariance matrices for individual tile boxes
+     * find its eigenvalues/eigenvectors which represents an error ellipse
+
+1. Build the transformation to map the error ellipse into the fixed box space:
+   * moving box -> moving tile -> position in fixed box space -> bounding box position in fixed box space
+
+1. For each overlapping pair, render both ROI images in the fixed box space (same as on the first iteration)
+
+1. Perform pairwise matching between ROIs:
+   * compute phase correlation (same as on the first iteration)
+   * select best N peaks that fall within the search radius (default is 50)
+   * test possible positions for each of them and pick the one with the highest cross correlation that falls within the search radius
+
+   Whether a peak falls within the search radius is validated as follows:
+   * test offset is the offset between the fixed tile box and the bounding box of the transformed moving box
+   * the peak position is mapped to the unit sphere by applying the inverse transformation of the error ellipse
+   * check if the mapped point falls within the unit sphere
+
+1. Find the global offset between the tile boxes (same as on the first iteration)
+
+1. Global optimization (same as on the first iteration)
