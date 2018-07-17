@@ -75,7 +75,7 @@ In context of pairwise matching, a pair of tiles is considered ordered where the
    * build a KD-tree for stitched tiles from the previous iteration based on their stage coordinates
    * set the neighborhood window size to 3x tile size in all dimensions
 
-1. Estimate expected affine transformations for tiles: **(do this only for excluded tiles if incremental mode is ON?)**
+1. Estimate expected affine transformations for tiles (only for excluded tiles if the incremental mode is ON):
    * for each tile select stitched tiles from its neighborhood
    * average linear components of their affine transformations (*L*)
    * estimate translation by applying the expected offset to the stage position (*T*)
