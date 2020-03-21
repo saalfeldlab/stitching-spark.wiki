@@ -19,7 +19,7 @@ Build the package:
 python build.py
 ```
 
-This will generate a binary file `target/stitching-spark-0.0.1-SNAPSHOT.jar`. Upload this file to a [Google Cloud Storage bucket](https://console.cloud.google.com/storage).
+This will generate a binary file `target/stitching-spark-<version>-SNAPSHOT.jar`. Upload this file to a [Google Cloud Storage bucket](https://console.cloud.google.com/storage).
 
 ## Creating a cluster
 
@@ -79,7 +79,7 @@ python startup-scripts/cloud/upload-tiles-n5.py -i ch0.json -i ch1.json -o gs://
 Create a cluster if you have not done it yet (according to the instructions above).<br/>
 Submit a job with the following parameters:
 * **Main class:** `org.janelia.flatfield.FlatfieldCorrection`
-* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-0.0.1-SNAPSHOT.jar`
+* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-<version>-SNAPSHOT.jar`
 * **Arguments:**
 ```
 -i
@@ -95,7 +95,7 @@ The full list of available parameters for the flatfield script is available [her
 
 Submit a job with the following parameters:
 * **Main class:** `org.janelia.stitching.StitchingSpark`
-* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-0.0.1-SNAPSHOT.jar`
+* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-<version>-SNAPSHOT.jar`
 * **Arguments:**
 ```
 --stitch
@@ -119,7 +119,7 @@ The full list of available parameters for the stitch script is available [here](
 
 Submit a job with the following parameters:
 * **Main class:** `org.janelia.stitching.StitchingSpark`
-* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-0.0.1-SNAPSHOT.jar`
+* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-<version>-SNAPSHOT.jar`
 * **Arguments:**
 ```
 --fuse
