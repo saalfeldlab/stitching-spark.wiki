@@ -73,7 +73,6 @@ python startup-scripts/cloud/upload-tiles-n5.py -i ch0.json -i ch1.json -o s3://
 
 ### 3. Flatfield estimation
 
-Create a cluster if you have not done it yet (according to the instructions above).<br/>
 Submit a job with the following parameters:
 * **Main class:** `org.janelia.flatfield.FlatfieldCorrection`
 * **Jar file:** `s3://<your-bucket>/<path>/stitching-spark-<version>-SNAPSHOT.jar`
