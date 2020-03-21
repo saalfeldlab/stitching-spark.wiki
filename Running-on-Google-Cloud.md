@@ -132,3 +132,18 @@ gs://<your-bucket>/ch1-converted-n5-final.json
 This will generate an [N5](https://github.com/saalfeldlab/n5) export under `export.n5/` folder. The export is fully compatible  with [N5 Viewer](https://github.com/saalfeldlab/n5-viewer) for browsing.
 
 The full list of available parameters for the export script is available [here](https://github.com/saalfeldlab/stitching-spark/wiki/Export-parameters).
+
+### 6. Conversion to slice TIFF
+
+Submit a job with the following parameters:
+* **Main class:** `org.janelia.stitching.N5ToSliceTiffSpark`
+* **Jar file:** `gs://<your-bucket>/<path>/stitching-spark-<version>-SNAPSHOT.jar`
+* **Arguments:**
+```
+-i
+gs://<your-bucket>/export.n5
+```
+
+This will output a set of XY slices as TIFF images for each channel of the N5 export.
+
+The full list of available parameters for this step is available [here](https://github.com/saalfeldlab/stitching-spark/wiki/Conversion-to-slice-TIFF-parameters).
