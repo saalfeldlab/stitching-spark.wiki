@@ -11,3 +11,9 @@ The pipeline can be run locally or on an HPC cluster that has Apache Spark insta
 For running on popular cloud platforms, please see these pages:
 * [Amazon Web Services](https://github.com/saalfeldlab/stitching-spark/wiki/Running-on-Amazon-Web-Services)
 * [Google Cloud](https://github.com/saalfeldlab/stitching-spark/wiki/Running-on-Google-Cloud)
+
+-----
+
+The main branch uses translation-only registration of tiles. Support for affine models is experimental and is available in this branch: https://github.com/saalfeldlab/stitching-spark/tree/affine-stitching-with-uncertainty
+
+The experimental affine-based registration algorithm is described in this wiki page: [Affine stitching algorithm](https://github.com/saalfeldlab/stitching-spark/wiki/Affine-stitching-algorithm)
