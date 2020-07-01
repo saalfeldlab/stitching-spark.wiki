@@ -1,3 +1,5 @@
+# Affine stitching algorithm with iterative prediction
+
 The stitching algorithm takes several tile configuration files as an input, one for each channel.
 It is assumed that the tiles are aligned between channels, such that the tiles at the same grid position have the same index, stage coordinates, and affine transformation if any. All tiles are expected to be of the same size.
 
